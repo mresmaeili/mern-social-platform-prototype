@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Archives (excludes prototype.zip from repo)
+*.zip
+*.tar.gz
+
+# Logs & runtime dumps
+npm-debug.log*
+yarn-debug.log*
+*.log
+dump.rdb
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

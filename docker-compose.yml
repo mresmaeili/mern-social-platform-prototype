@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # 1. The Database
+  mongo:
+    image: mongo:6.0
+    ports:
+      - "27017:27017" # Maps to host so you can check data if needed
+    volumes:
+      - mongo-data:/data/db
+
+  # 2. The Cache
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  # 3. Your Node.js App
+  app:
+    build: .
+    ports:
+      - "3000:3000" # Exposes app to localhost:3000
+    depends_on:
+      - mongo
+      - redis
+    environment:
+      - PORT=3000
+      # Internal Docker networking uses service names
+      - MONGO_URL=mongodb://mongo:27017
+      - REDIS_URL=redis://redis:6379
+      - DB_NAME=socialsphere
+      # Change these toggles below to run different experiments:
+      - CACHE=0
+      - HYBRID=0
+
+volumes:
+  mongo-data:

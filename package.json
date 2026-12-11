@@ -1,0 +1,25 @@
+{
+  "name": "socialsphere-min",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node server.js --seed",
+    "start:baseline": "CACHE=0 HYBRID=0 node server.js",
+    "start:cache": "CACHE=1 HYBRID=0 node server.js",
+    "start:hybrid": "CACHE=1 HYBRID=1 node server.js",
+    "test:autocannon": "echo \"Run autocannon commands manually (see below).\""
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongodb": "^6.8.0",
+    "redis": "^4.7.0"
+  },
+  "devDependencies": {
+    "autocannon": "^7.15.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
